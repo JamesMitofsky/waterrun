@@ -14,6 +14,7 @@ import { useSignedIn } from "../../auth/useSignedIn";
 import { signOutOsm } from "../../auth/osmAuth";
 import { SignInButton } from "../../auth/SignInButton";
 import { Button } from "../../components/ui/Button";
+import * as WebBrowser from "expo-web-browser";
 import { Panel } from "../../components/ui/Panel";
 import { confirmDestructive } from "../../components/ui/confirm";
 
@@ -197,6 +198,14 @@ function ProfileContent() {
             </>
           )}
         </Panel>
+
+        <Pressable
+          onPress={() => void WebBrowser.openBrowserAsync("https://waterrun.app/privacy")}
+          accessibilityRole="link"
+          className="min-h-11 items-center justify-center active:opacity-60"
+        >
+          <Text className="text-action text-callout font-bold">Privacy Policy</Text>
+        </Pressable>
 
         {signedIn ? <Button title="Sign Out" variant="ghost" onPress={signOut} /> : null}
       </ScrollView>
