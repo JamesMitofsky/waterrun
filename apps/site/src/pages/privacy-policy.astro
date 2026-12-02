@@ -39,20 +39,21 @@ const EFFECTIVE = "December 1, 2026";
     </p>
   </div>
 
-  <DocSection heading={`What ${APP_NAME} collects`}>
+  <DocSection heading={`Information ${APP_NAME} handles`}>
     <h3>Your location</h3>
     <p>
-      The app uses your device's precise location to show where you are on the map, find fountains
-      near you, plan a route from where you're standing, and guide you to each fountain. It asks for
-      permission first. During a run it keeps using your location while the screen is locked, so
-      guidance and your progress keep going; that stops when the run ends. The app doesn't use your
-      location in the background at any other time.
+      The app uses your device's precise location in real time to show where you are on the map,
+      find fountains near you, plan a route from where you're standing, and guide you to each
+      fountain. It asks for permission first. During a run it keeps using your location while the
+      screen is locked, so guidance and your progress keep going; that stops when the run ends. The
+      app doesn't use your location in the background at any other time.
     </p>
     <p>
-      To find fountains and plan routes, the app sends {APP_NAME}'s server the area you're searching
-      and the stops on your route, which usually begin at your location. The server uses them to
-      answer that request and doesn't store them. If you add a new fountain, its position (usually
-      where you're standing) is published to the map with the fountain.
+      {APP_NAME} doesn't collect or store your location. To find fountains and plan routes, the app sends
+      {APP_NAME}'s server the area you're searching and the stops on your route, which usually begin
+      at your location. The server uses them only in real time to answer that request and never
+      stores them. If you choose to add a new fountain to OpenStreetMap, the fountain's map position
+      is published to OpenStreetMap as part of that public map entry.
     </p>
     <p>
       On the website, the map's locate button asks your browser for your location to centre the map
@@ -125,6 +126,10 @@ const EFFECTIVE = "December 1, 2026";
 
   <DocSection heading={`What ${APP_NAME} doesn't collect`}>
     <ul>
+      <li>
+        No location data or location history: your precise location is used only in real time on
+        your device and to answer fountain and route requests, and is never stored by {APP_NAME}.
+      </li>
       <li>
         No analytics, crash reporting or advertising tools, in the app or on the website, and no
         tracking across other companies' apps and websites.
