@@ -1,0 +1,44 @@
+---
+import ContentPage from "@/layouts/ContentPage.astro";
+import { APP_NAME } from "@/lib/appConfig";
+
+export const prerender = true;
+---
+
+<ContentPage
+  title={`Privacy Policy — ${APP_NAME}`}
+  description={`How ${APP_NAME} handles your data.`}
+  heading="Privacy Policy"
+>
+  <div class="mt-8 space-y-4 text-lg leading-relaxed">
+    <p>Last updated December 2, 2026.</p>
+    <p>
+      {APP_NAME} is made by Ordinary Shapes. It does not track you, show ads, or sell data, and it
+      has no accounts of its own.
+    </p>
+    <h2 class="font-hero pt-4 text-2xl">Location</h2>
+    <p>
+      The app uses your location to show you on the map and to guide and record your route during a
+      run. Your runs are saved on your phone. We do not keep your location history on our servers.
+    </p>
+    <h2 class="font-hero pt-4 text-2xl">OpenStreetMap sign-in</h2>
+    <p>
+      Signing in is optional. If you sign in, it is with your OpenStreetMap account, and the sign-in
+      token is stored on your phone. Fountain updates you choose to send are published to
+      OpenStreetMap under that account and are public. Their policy applies to that data.
+    </p>
+    <h2 class="font-hero pt-4 text-2xl">Notifications</h2>
+    <p>The app may show notifications created on your phone. No notification data is sent to us.</p>
+    <h2 class="font-hero pt-4 text-2xl">Feedback and waitlist</h2>
+    <p>
+      If you send feedback or join the waitlist on this site, we use what you submit only to respond
+      or to tell you about the app.
+    </p>
+    <h2 class="font-hero pt-4 text-2xl">Contact</h2>
+    <p>
+      Questions: <a class="underline" href="mailto:james@ordinaryshapes.com"
+        >james@ordinaryshapes.com</a
+      >.
+    </p>
+  </div>
+</ContentPage>
