@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Image } from "expo-image";
+import * as WebBrowser from "expo-web-browser";
 import { withUniwind } from "uniwind";
 import { useFocusEffect, useIsFocused, useRouter } from "expo-router";
 import { CaretRightIcon } from "phosphor-react-native/src/icons/CaretRight";
@@ -8,6 +9,7 @@ import { SafeArea } from "../../components/ui/SafeArea";
 import { getArchivedRouteIndex, type ArchivedRouteSummary } from "@water-run/core/routeArchive";
 import { fmtDist } from "@water-run/core/geo";
 import { outboxCounts, useOutbox } from "@water-run/core/stores/outbox";
+import { apiUrl } from "../../ports/api";
 import { useOsmStatus } from "../../auth/useOsmStatus";
 import { useOsmUser } from "../../auth/useOsmUser";
 import { useSignedIn } from "../../auth/useSignedIn";
@@ -23,6 +25,14 @@ const StyledImage = withUniwind(Image);
 
 // How many past runs the list shows before "Show All".
 const RUNS_SHOWN = 10;
+
+// Legal and support pages on waterrun.app. App Store Review (5.1.1) requires
+// the privacy policy to be reachable inside the app as well as on the listing.
+const ABOUT_LINKS = [
+  { label: "Privacy Policy", path: "/privacy-policy" },
+  { label: "Terms of Service", path: "/terms-of-service" },
+  { label: "Support", path: "/help" },
+] as const;
 
 // True from the first time this tab is shown. Native tabs render every tab at
 // launch (expo-router has no lazy option), and this one would otherwise fetch
@@ -196,6 +206,22 @@ function ProfileContent() {
               ) : null}
             </>
           )}
+        </Panel>
+
+        <Panel>
+          {ABOUT_LINKS.map((link, i) => (
+            <Pressable
+              key={link.path}
+              onPress={() => void WebBrowser.openBrowserAsync(apiUrl(link.path))}
+              accessibilityRole="link"
+              className={`min-h-11 flex-row items-center gap-2 py-3 active:opacity-60 ${
+                i > 0 ? "border-border border-t" : ""
+              }`}
+            >
+              <Text className="text-callout flex-1 text-base">{link.label}</Text>
+              <CaretRightIcon size={16} color="#4d5c6a" weight="bold" />
+            </Pressable>
+          ))}
         </Panel>
 
         {signedIn ? <Button title="Sign Out" variant="ghost" onPress={signOut} /> : null}

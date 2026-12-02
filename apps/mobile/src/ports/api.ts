@@ -30,6 +30,11 @@ export function apiUrl(path: string): string {
 const DRAFT_ROUTE = /^\/api\/draft\b/;
 const DRAFT_KEY = "water-run:planner-draft";
 
+// Only OSM endpoints use the OAuth token. Keeping it off /api/fountains and
+// /api/route ensures location searches and route plans travel without any user
+// identity attached.
+const OSM_API_ROUTE = /^\/api\/osm(?:\/|$)/;
+
 const jsonResponse = (body: string) =>
   new Response(body, { status: 200, headers: { "Content-Type": "application/json" } });
 
@@ -43,7 +48,9 @@ export const api: ApiPort = {
     }
     const headers = new Headers(init.headers);
     const token = getToken();
-    if (token && !headers.has("Authorization")) headers.set("Authorization", `Bearer ${token}`);
+    if (token && OSM_API_ROUTE.test(path) && !headers.has("Authorization")) {
+      headers.set("Authorization", `Bearer ${token}`);
+    }
     if (!timeoutMs) {
       try {
         return await fetch(apiUrl(path), { ...init, headers });

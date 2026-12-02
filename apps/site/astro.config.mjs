@@ -33,6 +33,8 @@ export default defineConfig({
     // The social card was a PNG; previews cached before it became a JPEG may
     // still ask for the old URL.
     "/opengraph-image.png": { status: 301, destination: "/opengraph-image.jpg" },
+    // Short alias for the privacy policy page.
+    "/privacy": { status: 301, destination: "/privacy-policy" },
   },
   vite: {
     plugins: [tailwindcss()],
