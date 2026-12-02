@@ -31,15 +31,12 @@ const config: ExpoConfig = {
     },
     // Mirrors App Store Connect's App Privacy declarations so Xcode's Privacy
     // Report and PrivacyInfo.xcprivacy stay in step across prebuilds.
+    // Precise location is deliberately omitted: it is processed on-device and
+    // used only ephemerally in real time to answer fountain/route requests,
+    // never stored or retained off-device.
     privacyManifests: {
       NSPrivacyTracking: false,
       NSPrivacyCollectedDataTypes: [
-        {
-          NSPrivacyCollectedDataType: "NSPrivacyCollectedDataTypePreciseLocation",
-          NSPrivacyCollectedDataTypeLinked: false,
-          NSPrivacyCollectedDataTypeTracking: false,
-          NSPrivacyCollectedDataTypePurposes: ["NSPrivacyCollectedDataTypePurposeAppFunctionality"],
-        },
         {
           NSPrivacyCollectedDataType: "NSPrivacyCollectedDataTypeUserID",
           NSPrivacyCollectedDataTypeLinked: true,
